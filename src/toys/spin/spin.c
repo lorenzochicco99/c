@@ -1,12 +1,10 @@
-#ifndef __common_h__
-#define __common_h__
-
 #include <assert.h>
 #include <stddef.h>
+#include <stdlib.h>
 #include <sys/stat.h>
 #include <sys/time.h>
 
-double GetTime()
+double get_time()
 {
 	struct timeval t;
 	int rc = gettimeofday(&t, NULL);
@@ -14,11 +12,16 @@ double GetTime()
 	return (double)t.tv_sec + (double)t.tv_usec / 1e6;
 }
 
-void Spin(int howlong)
+void spin(int howlong)
 {
-	double t = GetTime();
-	while ((GetTime() - t) < (double)howlong)
+	double t = get_time();
+	while ((get_time() - t) < (double)howlong)
 		; // do nothing in loop
 }
 
-#endif // __common_h__
+int main(int argc, char *argv[])
+{
+	int howlong = atoi(argv[1]);
+	spin(howlong);
+	return 0;
+}
